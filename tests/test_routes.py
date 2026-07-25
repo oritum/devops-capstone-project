@@ -151,3 +151,55 @@ class TestAccountService(TestCase):
             response.status_code,
             status.HTTP_404_NOT_FOUND,
         )
+
+    def test_update_account(self):
+        """It should Update an existing Account"""
+        test_account = AccountFactory()
+
+        response = self.client.post(
+            BASE_URL,
+            json=test_account.serialize(),
+        )
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_201_CREATED,
+        )
+
+        new_account = response.get_json()
+        new_account["name"] = "Something Known"
+        new_account["address"] = "123 Updated Street"
+
+        response = self.client.put(
+            f"{BASE_URL}/{new_account['id']}",
+            json=new_account,
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK,
+        )
+
+        updated_account = response.get_json()
+        self.assertEqual(
+            updated_account["name"],
+            "Something Known",
+        )
+        self.assertEqual(
+            updated_account["address"],
+            "123 Updated Street",
+        )
+
+    def test_update_account_not_found(self):
+        """It should not Update an Account that is not found"""
+        account = AccountFactory()
+        account_data = account.serialize()
+
+        response = self.client.put(
+            f"{BASE_URL}/0",
+            json=account_data,
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
