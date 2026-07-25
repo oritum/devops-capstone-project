@@ -203,3 +203,36 @@ class TestAccountService(TestCase):
             response.status_code,
             status.HTTP_404_NOT_FOUND,
         )
+
+    def test_delete_account(self):
+        """It should Delete an Account"""
+        account = self._create_accounts(1)[0]
+
+        response = self.client.delete(
+            f"{BASE_URL}/{account.id}",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_204_NO_CONTENT,
+        )
+        self.assertEqual(response.data, b"")
+
+        response = self.client.get(
+            f"{BASE_URL}/{account.id}",
+        )
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
+
+
+    def test_delete_account_not_found(self):
+        """It should return 204 when deleting a missing Account"""
+        response = self.client.delete(f"{BASE_URL}/0")
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_204_NO_CONTENT,
+        )
+        self.assertEqual(response.data, b"")
