@@ -142,7 +142,6 @@ class TestAccountService(TestCase):
         self.assertEqual(data["phone_number"], account.phone_number)
         self.assertEqual(data["date_joined"], str(account.date_joined))
 
-
     def test_get_account_not_found(self):
         """It should not Read an Account that is not found"""
         response = self.client.get(f"{BASE_URL}/0")
@@ -226,7 +225,6 @@ class TestAccountService(TestCase):
             status.HTTP_404_NOT_FOUND,
         )
 
-
     def test_delete_account_not_found(self):
         """It should return 204 when deleting a missing Account"""
         response = self.client.delete(f"{BASE_URL}/0")
@@ -236,7 +234,6 @@ class TestAccountService(TestCase):
             status.HTTP_204_NO_CONTENT,
         )
         self.assertEqual(response.data, b"")
-
 
     def test_get_account_list(self):
         """It should Get a list of Accounts"""
@@ -252,7 +249,6 @@ class TestAccountService(TestCase):
         data = response.get_json()
         self.assertIsInstance(data, list)
         self.assertEqual(len(data), 5)
-
 
     def test_get_empty_account_list(self):
         """It should return an empty list when there are no Accounts"""
